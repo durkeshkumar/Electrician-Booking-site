@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Areas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Lato", sans-serif;
+        }
+
+        .nav1 {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 500px;
+            padding: 10px;
+            color: #E25C26;
+            margin-right: 100px;
+        }
+
+        .navBrand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+        }
+
+        .nav1 h1 {
+            font-size: 15px;
+            font-style: italic;
+        }
+
+        .booking {
+            display: flex;
+            gap: 30px;
+        }
+
+        .call {
+            background-color: #E25C26;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 20px;
+
+        }
+
+        .booknow {
+            border: 1px solid #E25C26;
+            color: #E25C26;
+            padding: 15px 40px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .booknow:hover {
+            background-color: #E25C26;
+            color: white;
+        }
+
+
+        @media screen and (max-width: 1024px) {
+            .nav1 {
+                gap: 150px;
+                margin-right: 50px;
+            }
+
+            .nav1 h1 {
+                font-size: 14px;
+            }
+
+            .call,
+            .booknow {
+                padding: 10px 25px;
+                font-size: 16px;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            .nav1 {
+                flex-direction: column;
+                gap: 20px;
+                margin-right: 0;
+                text-align: center;
+            }
+
+            .navBrand {
+                flex-direction: row;
+                gap: 10px;
+            }
+
+            .nav1 h1 {
+                font-size: 18px;
+            }
+
+            .booking {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .call,
+            .booknow {
+                width: 100%;
+                padding: 12px;
+                font-size: 16px;
+            }
+        }
+
+        /* ----------------navbar--------------------- */
+
+        .navbar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 50px;
+            background-color: #E25C26;
+            color: white;
+            padding: 25px;
+        }
+
+
+        .search-box {
+            position: relative;
+            width: 310px;
+
+        }
+
+        .search-box input {
+            width: 350px;
+            padding: 10px 12px 10px 50px;
+            border: 2px solid #ccc;
+            border-radius: 25px;
+            font-size: 18px;
+            outline: none;
+            transition: border 0.3s ease;
+
+        }
+
+        .search-box::after {
+            content: "🔍︎";
+            position: absolute;
+            right: 270px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            color: #666;
+            pointer-events: none;
+
+        }
+
+        .search-box input:focus::placeholder {
+            color: gray;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+        }
+
+
+        @media screen and (max-width: 1024px) {
+            .navbar {
+                gap: 30px;
+                /* reduce gap */
+                padding: 20px;
+            }
+
+            .search-box {
+                width: 250px;
+            }
+
+            .search-box input {
+                width: 250px;
+                font-size: 16px;
+                padding: 8px 12px 8px 40px;
+            }
+
+            .search-box::after {
+                right: 220px;
+            }
+
+            .navbar a {
+                font-size: 16px;
+            }
+        }
+
+
+        @media screen and (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+                text-align: center;
+            }
+
+            .search-box {
+                width: 100%;
+                max-width: 280px;
+            }
+
+            .search-box input {
+                width: 100%;
+                font-size: 14px;
+                padding: 8px 12px 8px 35px;
+            }
+
+            .search-box::after {
+                right: auto;
+                left: 12px;
+            }
+
+            .navbar a {
+                font-size: 14px;
+                display: block;
+            }
+        }
+
+        /*--------------- dropdown-------------- */
+        .arrow-btn {
+            cursor: pointer;
+            font-size: 20px;
+            border: none;
+            background: none;
+            color: white;
+        }
+
+        .dropdown-menu {
+            display: none;
+
+            position: absolute;
+            top: 213px;
+            left: 0px;
+            background: #CD3A00;
+            color: white;
+            padding: 50px 100px;
+            min-width: 800px;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            z-index: 1000;
+        }
+
+        .dropdown-menu h3 {
+            margin-top: 0;
+            font-size: 25px;
+            margin-bottom: 15px;
+
+        }
+
+        .dropdown-menu ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+
+        }
+
+        .dropdown-menu ul li {
+            margin: 6px 0;
+            font-size: 25px;
+        }
+
+        @media screen and (max-width: 1024px) {
+            .dropdown-menu {
+                min-width: 100%;
+                grid-template-columns: repeat(2, 1fr);
+                padding: 20px 30px;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            .dropdown-menu {
+                position: static;
+                min-width: 100%;
+                grid-template-columns: 1fr;
+                padding: 15px;
+                border-radius: 0;
+                box-shadow: none;
+            }
+
+            .dropdown-menu ul li {
+                font-size: 16px;
+            }
+        }
+
+        /* <!-- -----------------CartDropdown------------------- --> */
+
+        .cartDropdown {
+
+            display: none;
+
+        }
+
+        .cart-container {
+            background: #fff;
+            width: 300px;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            margin-left: 1210px;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .close-btn {
+            text-decoration: none;
+            font-size: 20px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .item {
+            margin: 15px 0;
+        }
+
+        .counter {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .counter button {
+            padding: 5px 10px;
+            border: 1px solid #ccc;
+            background: #eee;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .amount {
+            margin: 10px 0;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .offer {
+            font-size: 13px;
+            background: #ffe3d6;
+            padding: 8px;
+            border-radius: 5px;
+            margin: 10px 0;
+            text-align: center;
+        }
+
+        .book-now {
+            display: block;
+            text-align: center;
+            background: #f36c21;
+            color: #fff;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 25px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .visitation-offer {
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
+        .visitation-offer a {
+            color: #E25C26;
+        }
+
+        .uc-promise {
+            border: 1px solid #ddd;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+
+        .uc-promise ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .uc-promise li {
+            margin: 6px 0;
+        }
+
+        @media screen and (max-width: 768px) {
+            .cartDropdown {
+                top: 60px;
+                right: 10px;
+                width: 95%;
+            }
+
+            .cart-container {
+                width: 100%;
+            }
+        }
+
+        /* -----------contact----------------- */
+        .contact {
+            background-color: #F65616;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            width: 95%;
+            height: 130px;
+            margin-left: 35px;
+            text-align: center;
+            color: white;
+            border-radius: 20px;
+        }
+
+        .contact h3 {
+            color: black;
+            background-color: white;
+            padding: 15px 25px;
+            border-radius: 20px;
+            font-size: 20px;
+        }
+
+        @media (max-width: 1024px) {
+            .contact {
+                flex-direction: column;
+                height: auto;
+                padding: 20px;
+                margin-left: 0;
+                width: 100%;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .contact h3 {
+                font-size: 18px;
+                padding: 12px 20px;
+            }
+        }
+
+
+        @media (max-width: 768px) {
+            .contact {
+                flex-direction: column;
+                padding: 15px;
+                gap: 10px;
+            }
+
+            .contact h3 {
+                font-size: 16px;
+                padding: 10px 15px;
+            }
+        }
+
+        /* --------------------------areas------------------------------ */
+
+        .areas {
+            text-align: center;
+        }
+
+        .areas h1 {
+            color: #da4d16;
+        }
+
+        .areas {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .areas h1 {
+            color: #da4d16;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+
+        @media (max-width: 1024px) {
+            .areas h1 {
+                font-size: 28px;
+            }
+        }
+
+
+        @media (max-width: 768px) {
+            .areas {
+                padding: 30px 15px;
+            }
+
+            .areas h1 {
+                font-size: 24px;
+            }
+        }
+
+        /* -----------------------city----------------------------- */
+
+        .cityFlex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-left: 50px;
+        }
+
+        .city {
+            background-color: #e0dada;
+            width: 450px;
+            padding: 15px;
+            text-align: center;
+
+
+        }
+
+        .city:hover {
+            background-color: #da4d16;
+        }
+
+        .cityFlex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-left: 50px;
+        }
+
+        .city {
+            background-color: #e0dada;
+            width: 450px;
+            padding: 15px;
+            text-align: center;
+            transition: background 0.3s ease;
+        }
+
+        .city:hover {
+            background-color: #da4d16;
+            color: #fff;
+        }
+
+
+        @media (max-width: 1024px) {
+            .cityFlex {
+                justify-content: center;
+                margin-left: 0;
+            }
+
+            .city {
+                width: 300px;
+            }
+        }
+
+
+        @media (max-width: 768px) {
+            .cityFlex {
+                flex-direction: column;
+                align-items: center;
+                margin-left: 0;
+            }
+
+            .city {
+                width: 90%;
+            }
+        }
+
+
+
+
+        /* -----------------Footer--------------------------------------- */
+
+
+
+        .footsflex {
+            display: flex;
+            justify-content: center;
+            background-color: #E25C26;
+            gap: 100px;
+            height: 400px;
+            padding: 20px;
+            color: white;
+            font-weight: 900;
+            margin-left: -60px;
+
+        }
+
+        .footsflex .icon {
+
+            display: flex;
+        }
+
+        @media screen and (max-width: 1024px) {
+            .footsflex {
+                gap: 50px;
+                padding: 30px 15px;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            .footsflex {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            .footsflex .icon {
+                justify-content: center;
+            }
+        }
+
+        /* ----------------pagination---------------- */
+
+        .sticky-pagination-wrapper {
+            position: sticky;
+            bottom: 0;
+            width: 10%;
+            z-index: 1000;
+            margin-left: 680px;
+        }
+
+        .gap {
+            display: flex;
+            justify-content: center;
+
+            padding: 10px 0;
+        }
+
+        #pn ul.pagination {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .sticky-pagination-wrapper:hover #pn ul.pagination {
+            opacity: 1;
+        }
+
+        #pn ul li a {
+            color: white;
+            background-color: rgb(47, 47, 47);
+            font-size: 14px;
+            padding: 10px 15px;
+            border-radius: 10px 0px 0px 10px;
+            text-decoration: none;
+        }
+
+        ul {
+            display: flex;
+            gap: 1px;
+            list-style: none;
+        }
+
+        ul a {
+            text-decoration: none;
+        }
+
+        #pn ul li #right {
+            color: white;
+            background-color: rgb(47, 47, 47);
+            font-size: 14px;
+            padding: 10px 15px;
+            border-radius: 0px 10px 10px 0px;
+            list-style: none;
+        }
+
+        @media (max-width: 767px) {
+            #pn ul li a {
+                font-size: 14px;
+                padding: 6px 12px;
+            }
+        }
+
+        @media (min-width: 768px) and (max-width: 1024px) {
+            #pn ul li a {
+                font-size: 15px;
+                padding: 7px 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="nav1">
+
+        <div class="navBrand">
+            <img src="image/logo.png" alt="" width="80">
+            <h1>Electric Dreams</h1>
+        </div>
+
+
+
+        <div class="booking">
+            <p class="call">Call(+91)1234567890</p>
+            <p class="booknow">Book Now</p>
+        </div>
+
+    </div>
+    <!-----------navbar 🢓------------->
+
+    <div class="navbar">
+
+        <div class="search-box">
+            <input type="text" placeholder="Search electricians">
+        </div>
+
+
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <!-- <a style="margin-top: 15px;font-size: 20px;" href="" class="arrow-btn">▼</a>-->
+        <button class="arrow-btn">▼</button>
+        <a href="emergency.html">Emergency Electrician</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="areas.html">Areas we service</a>
+        <a href="account.html">Account</a>
+        <img class="cartbtn" src="image/navcart.png" alt="" width="60">
+
+
+    </div>
+
+
+    <!-- Dropdown Content -->
+    <div class="dropdown-menu">
+        <div>
+            <h3>Commercial services</h3>
+            <ul>
+                <li>Commercial Lighting Installation</li>
+                <li>Commercial Electrician</li>
+                <li>Commercial Lighting</li>
+                <li>Commercial SwitchBoard</li>
+                <li>Electrical Testing & Tagging</li>
+                <li>Electrical Maintenance</li>
+                <li>Electrical Safety Inspection</li>
+                <li>Emergency & Outdoor Security Lighting</li>
+            </ul>
+        </div>
+        <div>
+            <h3>Residential services</h3>
+            <ul>
+                <li>Air Conditioner Installation</li>
+                <li>Appliance Installation</li>
+                <li>Digital Antenna & TV Installation</li>
+                <li>Electrical Safety Inspection</li>
+                <li>Energy Assessment & Management</li>
+                <li>Smart Home Installation</li>
+                <li>Lighting,Fans and PowerPoints</li>
+                <li>Smoke Alarm Installation</li>
+                <li>Switchboard Health Check</li>
+            </ul>
+        </div>
+        <div>
+            <h3>Why Choose Us?</h3>
+            <p>Trusted since 2015, we provide high- <br>quality workmanship, competitive <br> pricing,and customer <br>
+                service.</p>
+        </div>
+    </div>
+    <!-- -----------------CartDropdown------------------- -->
+
+    <div class="cartDropdown">
+
+        <div class="cart-container">
+            <div class="cart-header">
+                <span>Cart</span>
+                <a href="#" class="close-btn">&times;</a>
+            </div>
+
+            <div class="item">
+                <p>Bulb/tubeligh holder installation</p>
+
+                <div class="counter">
+                    <button id="decrease">-</button>
+                    <span id="quantity">1</span>
+                    <button id="increase">+</button>
+                </div>
+
+                <p class="amount">Amount: ₹<span id="amount">109</span></p>
+                <div class="offer" id="offer-msg">Add ₹92 more to save on visitation fees</div>
+            </div>
+
+            <a href="checkout.html" class="book-now">Book now</a>
+
+            <div class="visitation-offer">
+                <b>Get visitation fees offer</b><br>
+                On orders above ₹200<br>
+                <a href="#">View more offers</a>
+            </div>
+
+            <div class="uc-promise">
+                <b>UC promise</b>
+                <ul>
+                    <li>✔ Verified professionals</li>
+                    <li>✔ Hassle free booking</li>
+                    <li>✔ Transparent pricing</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+    <br><br>
+
+    <!-- ---------------------------Areas------------------------------------ -->
+
+    <div class="areas">
+        <h1>Areas We Services</h1><br>
+        <h3>Below are some areas we provide electrical services to. But, don't worry if your area is not listed, we
+            likely service your area too!</h3>
+    </div>
+    <br><br>
+    <!-- ---------------------------city------------------------------------ -->
+    <div class="cityFlex">
+
+        <div class="city">
+            <h3>Ariyalur</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Chengalpattu</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Chennai</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Coimbatore</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Cuddalore</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Dharmapuri</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Dindigul</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Erode</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Kallakurichi</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Kancheepuram</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Kanniyakumari</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Karur</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Krishnagiri</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Madurai</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Mayiladuthurai</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Nagapattinam</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Namakkal</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Nilgiris</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Perambalur</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Pudukkottai</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Ramanathapuram</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Ranipet</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Salem</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Sivaganga</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Tenkasi</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Thanjavur</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Theni</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Thoothukudi</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Tiruchirappalli</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Tirunelveli</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Tirupathur</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Tiruppur</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Tiruvallur</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Tiruvannamalai</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Tiruvarur</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Vellore</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Viluppuram</h3>
+        </div>
+        <br>
+
+        <div class="city">
+            <h3>Virudhunagar</h3>
+        </div>
+
+
+    </div>
+    <br><br>
+
+    <!-- ---------------------------Get in Touch------------------------------------ -->
+
+    <div class="contact">
+        <h2>Get in Touch with Electric Dreams <br> Electrical Today</h2>
+
+        <h3>Call(+91)1234567890</h3>
+    </div>
+
+    <br><br>
+
+    <br><br>
+    <!-- /* -----------------Footer--------------------------------------- */ -->
+    <div class="footsflex">
+
+        <div class="foots">
+            <img src="image/logo.png" alt="" width="80">
+            <h1>Electric Dreams</h1><br><br>
+
+            <h2>Voltaic Electrical provides expert residential, <br>
+                commercial, and emergency electrical <br> services across Perth.</h2><br>
+
+            <img src="image/instag.png" alt="insta" width="30">
+            <img src="image/google.png" alt="google" width="25">
+
+        </div>
+
+        <div class="foots">
+            <h2>Services</h2><br>
+
+            <p>Lighting</p><br>
+            <p>Private Power Poles</p><br>
+            <p>Smoke Alarms</p><br>
+            <p>EV Chargers</p><br>
+            <p>Air COnditioning</p><br>
+            <p>Thermographic Imaging</p><br>
+            <p>View All</p><br>
+        </div>
+
+        <div class="foots">
+            <h2>Company</h2><br>
+
+            <p>About</p><br>
+            <p>Service Areas</p><br>
+            <p>Contact</p><br>
+            <p>Reviews</p><br>
+            <p>Rsources</p><br>
+            <p>Sitemap</p><br>
+
+        </div>
+
+        <div class="foots">
+            <h2>Get in Touch</h2><br>
+
+            <div class="icon">
+                <img src="image/Location.png" alt="location">
+                <p>Location,Chennai</p>
+            </div><br>
+
+            <div class="icon">
+                <img src="image/Call.png" alt="call">
+                <p>(+91)1234567890</p>
+            </div><br>
+
+            <div class="icon">
+                <img src="image/Mail.png" alt="mail">
+                <p>Support@electricdreams.com</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Sticky Pagination -->
+    <div class="sticky-pagination-wrapper">
+        <div class="gap">
+            <nav1 aria-label="Page navigation" id="pn">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item">
+                        <a class="page-link " href="contact.html" aria-label="Previous">&laquo;</a>
+                    </li>
+
+                    <li class="page-item">
+                        <a id="right" class="page-link" href="account.html" aria-label="Next">&raquo;</a>
+                    </li>
+                </ul>
+            </nav1>
+        </div>
+    </div>
+
+
+    <script>
+        let arrowBtn = document.querySelector('.arrow-btn');
+        let dropdownMenu = document.querySelector('.dropdown-menu');
+
+        arrowBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            dropdownMenu.style.display = dropdownMenu.style.display === 'grid' ? 'none' : 'grid';
+        });
+
+        document.addEventListener('click', () => {
+            dropdownMenu.style.display = 'none';
+        });
+    </script>
+
+
+    <script>
+        let cartNav = document.querySelector('.cartbtn');
+        let cartDropdown = document.querySelector('.cartDropdown');
+
+        cartNav.addEventListener('click', (e) => {
+            e.stopPropagation();
+            cartDropdown.style.display = cartDropdown.style.display === 'grid' ? 'none' : 'grid';
+        });
+
+        document.addEventListener('click', () => {
+            cartDropdown.style.display = 'none';
+        });
+    </script>
+
+</body>
+
+</html>

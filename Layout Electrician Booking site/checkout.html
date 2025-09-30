@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout</title>
+  <link rel="stylesheet" href="css/about.css">
+</head>
+<style>
+  .checkout-container {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .summary-card {
+    background: #e65100;
+    color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    width: 500px;
+  }
+
+  .summary-card h3 {
+    margin-bottom: 10px;
+  }
+
+  .summary-card hr {
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    margin: 10px 0;
+  }
+
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 5px 0;
+  }
+
+  .summary-row.total {
+    font-weight: bold;
+  }
+
+  .summary-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+
+  .delete-btn,
+  .proceed-btn {
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  .delete-btn {
+    background: #fff;
+    color: #e65100;
+  }
+
+  .proceed-btn {
+    background: #fff;
+    color: #e65100;
+  }
+
+  .date-picker {
+    margin-top: 20px;
+  }
+
+  .date-picker label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+  }
+
+  .date-picker input {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    width: 100%;
+  }
+
+  .checkout-form {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    width: 500px;
+  }
+
+  .checkout-form h2 {
+    margin-bottom: 15px;
+  }
+
+  .checkout-form h4 {
+    margin: 15px 0 10px;
+  }
+
+  .form-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .form-row input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+  }
+
+  textarea {
+    width: 100%;
+    height: 60px;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    resize: none;
+  }
+
+  .pay-btn {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #f9f9f9;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .final-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: #e65100;
+    color: #fff;
+    border-radius: 25px;
+    font-size: 16px;
+    margin-top: 15px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  @media (max-width: 1024px) {
+
+    .summary-card,
+    .checkout-form {
+      width: 90%;
+      max-width: 450px;
+    }
+
+    .checkout-container {
+      gap: 20px;
+    }
+  }
+
+
+  @media (max-width: 768px) {
+    .checkout-container {
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .summary-card,
+    .checkout-form {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .form-row {
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .summary-actions {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .delete-btn,
+    .proceed-btn,
+    .final-btn {
+      width: 100%;
+      padding: 12px;
+    }
+  }
+
+  /* ------------Modal------------------ */
+
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    justify-content: center;
+    align-items: center;
+  }
+
+  .modal-content {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    width: 350px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  }
+
+  .checkmark {
+    font-size: 50px;
+    color: #e65100;
+    margin-bottom: 15px;
+  }
+
+  .modal-content h2 {
+    margin-bottom: 10px;
+    font-size: 22px;
+  }
+
+  .modal-content p {
+    color: #e65100;
+    margin-bottom: 20px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  #backBtn {
+    background: #e65100;
+    border: none;
+    color: #fff;
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  @media (max-width: 768px) {
+    .modal-content {
+      width: 300px;
+      padding: 20px;
+    }
+
+    .modal-content h2 {
+      font-size: 20px;
+    }
+
+    .modal-content p {
+      font-size: 14px;
+    }
+
+    #backBtn {
+      font-size: 13px;
+      padding: 8px 20px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .modal-content {
+      width: 90%;
+      padding: 15px;
+    }
+
+    .checkmark {
+      font-size: 40px;
+    }
+
+    .modal-content h2 {
+      font-size: 18px;
+    }
+
+    .modal-content p {
+      font-size: 13px;
+    }
+
+    #backBtn {
+      font-size: 12px;
+      padding: 8px 18px;
+    }
+  }
+</style>
+
+<body>
+
+  <div class="nav1">
+
+    <div class="navBrand">
+      <img src="image/logo.png" alt="" width="80">
+      <h1>Electric Dreams</h1>
+    </div>
+
+
+
+    <div class="booking">
+      <p class="call">Call(+91)1234567890</p>
+      <p class="booknow">Book Now</p>
+    </div>
+
+  </div>
+  <!-----------navbar 🢓------------->
+
+  <div class="navbar">
+
+    <div class="search-box">
+      <input type="text" placeholder="Search electricians">
+    </div>
+
+
+    <a href="index.html">Home</a>
+    <a href="services.html">Services</a>
+    <!-- <a style="margin-top: 15px;font-size: 20px;" href="" class="arrow-btn">▼</a>-->
+    <button class="arrow-btn">▼</button>
+    <a href="emergency.html">Emergency Electrician</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="areas.html">Areas we service</a>
+    <a href="account.html">Account</a>
+    <img class="cartbtn" src="image/navcart.png" alt="" width="60">
+
+
+  </div>
+
+
+  <div class="dropdown-menu">
+    <div>
+      <h3>Commercial services</h3>
+      <ul>
+        <li>Commercial Lighting Installation</li>
+        <li>Commercial Electrician</li>
+        <li>Commercial Lighting</li>
+        <li>Commercial SwitchBoard</li>
+        <li>Electrical Testing & Tagging</li>
+        <li>Electrical Maintenance</li>
+        <li>Electrical Safety Inspection</li>
+        <li>Emergency & Outdoor Security Lighting</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Residential services</h3>
+      <ul>
+        <li>Air Conditioner Installation</li>
+        <li>Appliance Installation</li>
+        <li>Digital Antenna & TV Installation</li>
+        <li>Electrical Safety Inspection</li>
+        <li>Energy Assessment & Management</li>
+        <li>Smart Home Installation</li>
+        <li>Lighting,Fans and PowerPoints</li>
+        <li>Smoke Alarm Installation</li>
+        <li>Switchboard Health Check</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Why Choose Us?</h3>
+      <p>Trusted since 2015, we provide high- <br>quality workmanship, competitive <br> pricing,and customer <br>
+        service.</p>
+    </div>
+  </div>
+  <!-- -----------------CartDropdown------------------- -->
+
+  <div class="cartDropdown">
+
+    <div class="cart-container">
+      <div class="cart-header">
+        <span>Cart</span>
+        <a href="#" class="close-btn">&times;</a>
+      </div>
+
+      <div class="item">
+        <p>Bulb/tubeligh holder installation</p>
+
+        <div class="counter">
+          <button id="decrease">-</button>
+          <span id="quantity">1</span>
+          <button id="increase">+</button>
+        </div>
+
+        <p class="amount">Amount: ₹<span id="amount">109</span></p>
+        <div class="offer" id="offer-msg">Add ₹92 more to save on visitation fees</div>
+      </div>
+
+      <a href="checkout.html" class="book-now">Book now</a>
+
+      <div class="visitation-offer">
+        <b>Get visitation fees offer</b><br>
+        On orders above ₹200<br>
+        <a href="#">View more offers</a>
+      </div>
+
+      <div class="uc-promise">
+        <b>UC promise</b>
+        <ul>
+          <li>✔ Verified professionals</li>
+          <li>✔ Hassle free booking</li>
+          <li>✔ Transparent pricing</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+  <br><br>
+
+  <!-- ------------------------------------------------ -->
+
+  <div class="checkout-container">
+
+    <div class="summary-card">
+      <img src="image/bulb1.png" alt="">
+      <h3>Bulb/tubelight holder installation</h3>
+      <p>Light quantity : 1</p>
+      <p>Amount : ₹109</p>
+      <hr>
+      <h4>Payment summary</h4>
+      <div class="summary-row"><span>Item total</span><span>₹109</span></div>
+      <div class="summary-row"><span>Visitation fees</span><span>₹60</span></div>
+      <div class="summary-row"><span>Taxes and fees</span><span>₹19</span></div>
+      <div class="summary-row total"><span>Total Amount</span><span>₹188</span></div>
+      <div class="summary-row total"><span>Amount to pay</span><span>₹188</span></div>
+
+      <div class="summary-actions">
+        <button class="delete-btn">Delete</button>
+        <button class="proceed-btn">Proceed</button>
+      </div>
+
+      <div class="date-picker">
+        <label for="service-date">Select Services date</label>
+        <input type="date" id="service-date">
+      </div>
+    </div>
+
+
+    <div class="checkout-form">
+      <h2>Checkout</h2>
+
+      <h4>Customer details</h4>
+      <div class="form-row">
+        <input type="text" placeholder="First Name">
+        <input type="text" placeholder="Last Name">
+      </div>
+      <div class="form-row">
+        <input type="email" placeholder="Email id">
+        <input type="tel" placeholder="Phone number">
+      </div>
+      <textarea placeholder="Address"></textarea>
+
+      <h4>Payment Details</h4>
+      <button class="pay-btn upi">Pay with <b>UPI</b></button>
+      <button class="pay-btn netbank">Pay with <b>Net Banking</b></button>
+      <button class="pay-btn card">Pay with <b>Card</b></button>
+
+      <button class="final-btn">Pay Now</button>
+    </div>
+  </div>
+
+  <!-- ------------------Modal--------------------------- -->
+
+  <div id="paymentModal" class="modal">
+    <div class="modal-content">
+      <div class="checkmark">✔</div>
+      <h2>Payment completed</h2>
+      <p>Thank you for choosing our electrician services <br> We will contact you soon</p>
+      <a href="index.html"><button id="backBtn">Back</button></a>
+    </div>
+  </div>
+
+  <script>
+    const payNowBtn = document.querySelector('.final-btn');
+    const paymentModal = document.getElementById('paymentModal');
+    const backBtn = document.getElementById('backBtn');
+
+    payNowBtn.addEventListener('click', () => {
+      paymentModal.style.display = 'flex';
+    });
+
+    backBtn.addEventListener('click', () => {
+      paymentModal.style.display = 'none';
+    });
+
+
+    window.addEventListener('click', (e) => {
+      if (e.target === paymentModal) {
+        paymentModal.style.display = 'none';
+      }
+    });
+  </script>
+
+
+
+  <br><br>
+  <!-- /* -----------------Footer--------------------------------------- */ -->
+  <div class="footsflex">
+
+    <div class="foots">
+      <img src="image/logo.png" alt="" width="80">
+      <h1>Electric Dreams</h1><br><br>
+
+      <h2>Voltaic Electrical provides expert residential, <br>
+        commercial, and emergency electrical <br> services across Perth.</h2><br>
+
+      <img src="image/instag.png" alt="insta" width="30">
+      <img src="image/google.png" alt="google" width="25">
+
+    </div>
+
+    <div class="foots">
+      <h2>Services</h2><br>
+
+      <p>Lighting</p><br>
+      <p>Private Power Poles</p><br>
+      <p>Smoke Alarms</p><br>
+      <p>EV Chargers</p><br>
+      <p>Air COnditioning</p><br>
+      <p>Thermographic Imaging</p><br>
+      <p>View All</p><br>
+    </div>
+
+    <div class="foots">
+      <h2>Company</h2><br>
+
+      <p>About</p><br>
+      <p>Service Areas</p><br>
+      <p>Contact</p><br>
+      <p>Reviews</p><br>
+      <p>Rsources</p><br>
+      <p>Sitemap</p><br>
+
+    </div>
+
+    <div class="foots">
+      <h2>Get in Touch</h2><br>
+
+      <div class="icon">
+        <img src="image/Location.png" alt="location">
+        <p>Location,Chennai</p>
+      </div><br>
+
+      <div class="icon">
+        <img src="image/Call.png" alt="call">
+        <p>(+91)1234567890</p>
+      </div><br>
+
+      <div class="icon">
+        <img src="image/Mail.png" alt="mail">
+        <p>Support@electricdreams.com</p>
+      </div>
+    </div>
+
+
+
+  </div>
+
+  <!-- Sticky Pagination -->
+  <div class="sticky-pagination-wrapper">
+    <div class="gap">
+      <nav1 aria-label="Page navigation" id="pn">
+        <ul class="pagination justify-content-center">
+          <li class="page-item">
+            <a class="page-link " href="bulbholder.html" aria-label="Previous">&laquo;</a>
+          </li>
+
+          <li class="page-item">
+            <a id="right" class="page-link" href="" aria-label="Next" aria-disabled="true">&raquo;</a>
+          </li>
+        </ul>
+      </nav1>
+    </div>
+  </div>
+
+
+
+  <script>
+    let arrowBtn = document.querySelector('.arrow-btn');
+    let dropdownMenu = document.querySelector('.dropdown-menu');
+
+    arrowBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      dropdownMenu.style.display = dropdownMenu.style.display === 'grid' ? 'none' : 'grid';
+    });
+
+    document.addEventListener('click', () => {
+      dropdownMenu.style.display = 'none';
+    });
+  </script>
+
+
+  <script>
+    let cartNav = document.querySelector('.cartbtn');
+    let cartDropdown = document.querySelector('.cartDropdown');
+
+    cartNav.addEventListener('click', (e) => {
+      e.stopPropagation();
+      cartDropdown.style.display = cartDropdown.style.display === 'grid' ? 'none' : 'grid';
+    });
+
+    document.addEventListener('click', () => {
+      cartDropdown.style.display = 'none';
+    });
+  </script>
+</body>
+
+</html>
